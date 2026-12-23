@@ -1,6 +1,6 @@
 # StudyAI — AI-Powered Personalized Learning & Assessment Platform
 
-**Live Frontend:** [https://ais-pre-kpwxogqhrenpm5brmzaqcp-1001097933164.asia-east1.run.app](https://ais-pre-kpwxogqhrenpm5brmzaqcp-1001097933164.asia-east1.run.app)
+**Live Frontend:** 
 
 StudyAI is a full-stack study companion and assessment platform that helps students transform lecture notes, textbooks, PDFs, and images into structured summaries, active-recall flashcards, rubric-graded quizzes, adaptive exam schedules, and visual learning analytics in one workspace.
 
