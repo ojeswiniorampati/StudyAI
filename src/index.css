@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth flashcard flip */
+.flip-stage {
+  perspective: 1200px;
+}
+
+.flip-card {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card {
+    transition: none;
+  }
+}
+
+/* Markdown summary prose styling */
+.study-prose h1,
+.study-prose h2,
+.study-prose h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.study-prose h2 {
+  font-size: 1.2rem;
+}
+
+.study-prose h3 {
+  font-size: 1.05rem;
+}
+
+.study-prose p {
+  margin-bottom: 0.75rem;
+  line-height: 1.65;
+}
+
+.study-prose ul,
+.study-prose ol {
+  margin-bottom: 0.85rem;
+  padding-left: 1.25rem;
+}
+
+.study-prose ul {
+  list-style-type: disc;
+}
+
+.study-prose ol {
+  list-style-type: decimal;
+}
+
+.study-prose li {
+  margin-bottom: 0.35rem;
+  line-height: 1.6;
+}
+
+.study-prose strong {
+  font-weight: 600;
+}
+
+.study-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  background-color: rgba(100, 116, 139, 0.12);
+}
+
+.study-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+.study-prose th,
+.study-prose td {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+}

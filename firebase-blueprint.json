@@ -1,0 +1,232 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student preferences and study goal profile stored per authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "examGoal": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "dailyMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "examGoal", "dailyMinutes", "createdAt", "updatedAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Uploaded or pasted study document with generated summary, key concepts, and tracked weak topics.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "sourceType": { "type": "string", "enum": ["text", "file", "pdf"] },
+        "fileName": { "type": "string", "minLength": 0, "maxLength": 180 },
+        "contentPreview": { "type": "string", "minLength": 1, "maxLength": 15000 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 15000 },
+        "keyConcepts": { "type": "array", "description": "Up to 12 concise concept headings" },
+        "weakTopics": { "type": "array", "description": "Up to 10 topics flagged for extra review" },
+        "flashcardCount": { "type": "integer" },
+        "quizCount": { "type": "integer" },
+        "wordCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "subject",
+        "sourceType",
+        "fileName",
+        "contentPreview",
+        "summary",
+        "keyConcepts",
+        "weakTopics",
+        "flashcardCount",
+        "quizCount",
+        "wordCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Active recall flashcard linked to a study material with mastery tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "materialId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "front": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "back": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "mastery": { "type": "string", "enum": ["new", "learning", "mastered"] },
+        "reviewCount": { "type": "integer" },
+        "lastReviewedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "materialId",
+        "subject",
+        "topic",
+        "front",
+        "back",
+        "difficulty",
+        "mastery",
+        "reviewCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Generated assessment supporting multiple-choice, true/false, short-answer, or mixed questions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "materialId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "format": { "type": "string", "enum": ["mcq", "true_false", "short_answer", "mixed"] },
+        "difficulty": { "type": "string", "enum": ["foundation", "standard", "challenge"] },
+        "questions": { "type": "array", "description": "Bounded array of 1 to 15 question maps" },
+        "questionCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "materialId",
+        "title",
+        "subject",
+        "format",
+        "difficulty",
+        "questions",
+        "questionCount",
+        "createdAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Immutable completed quiz attempt with evaluated score, weak topics, and feedback.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "materialId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quizTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "score": { "type": "number" },
+        "totalPoints": { "type": "number" },
+        "percentage": { "type": "number" },
+        "weakTopics": { "type": "array", "description": "Up to 10 weak topics identified in this attempt" },
+        "strongTopics": { "type": "array", "description": "Up to 10 strong topics demonstrated in this attempt" },
+        "answers": { "type": "array", "description": "Up to 15 evaluated answer records" },
+        "feedback": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "quizId",
+        "materialId",
+        "quizTitle",
+        "subject",
+        "score",
+        "totalPoints",
+        "percentage",
+        "weakTopics",
+        "strongTopics",
+        "answers",
+        "feedback",
+        "completedAt"
+      ]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Adaptive study schedule task tailored to weak topics, materials, and upcoming exam dates.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "scheduledDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "durationMinutes": { "type": "integer" },
+        "priority": { "type": "string", "enum": ["high", "medium", "low"] },
+        "taskType": { "type": "string", "enum": ["review", "flashcards", "quiz", "reading"] },
+        "reason": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "completed": { "type": "boolean" },
+        "examDate": { "type": "string", "minLength": 0, "maxLength": 10 },
+        "materialId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "subject",
+        "topic",
+        "scheduledDate",
+        "durationMinutes",
+        "priority",
+        "taskType",
+        "reason",
+        "completed",
+        "examDate",
+        "materialId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Upcoming examination date and target mastery goal for adaptive planning.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "examDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "targetScore": { "type": "integer" },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "subject", "examDate", "targetScore", "notes", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student preferences and profile, accessible strictly by its verified owner."
+    },
+    "/users/{userId}/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterial" },
+      "description": "Uploaded study documents, structured summaries, and key concept outlines per user."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/Flashcard" },
+      "description": "Active recall flashcards belonging to a user's study materials."
+    },
+    "/users/{userId}/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/Quiz" },
+      "description": "Generated quizzes with bounded question lists belonging to a user."
+    },
+    "/users/{userId}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Immutable completed quiz evaluation records and weak-topic diagnostics."
+    },
+    "/users/{userId}/studyTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Adaptive daily study plan entries scheduled around weak topics and exam dates."
+    },
+    "/users/{userId}/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Upcoming exam records used to prioritize study schedules."
+    }
+  }
+}
